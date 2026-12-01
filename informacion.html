@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
 
 <title>Río Zahuapan</title>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -15,89 +15,143 @@
 }
 
 body {
-    margin: 0;
-    padding: 15px;
-    font-family: Arial, sans-serif;
-    background: black;
+    padding: 20px;
     color: white;
+    background-color: black;
+    margin: 0;
+    font-family: arial, helvetica, sans-serif;
 }
 
 body.claro {
-    background: #f1f1e9;
-    color: black;
-}
-
-.navegacion {
-    background: #222;
-    overflow: hidden;
-}
-
-body.claro .navegacion {
-    background: #d9e5d7;
-}
-
-.navegacion a {
-    float: right;
-    padding: 12px;
-    color: white;
-    text-decoration: none;
-}
-
-body.claro .navegacion a {
-    color: black;
-}
-
-.navegacion a:hover {
-    background: gray;
-}
-
-.navegacion a.activo {
-    background: gray;
-}
-
-#cambiar-tema {
-    float: left;
-    margin: 5px;
-    cursor: pointer;
-}
-
-h1 {
-    text-align: center;
-    color: deepskyblue;
-}
-
-body.claro h1 {
-    color: #167b9c;
+    color: #222;
+    background-color: #F1F1E9;
 }
 
 p {
     text-align: justify;
-    line-height: 1.5;
+    line-height: 1.6;
+}
+
+.navegacion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    background-color: black;
+}
+
+body.claro .navegacion {
+    background-color: #D9E5D7;
+}
+
+.navegacion a {
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body.claro .navegacion a {
+    color: #263D30;
+}
+
+.navegacion a:hover {
+    background-color: #6B6255;
+    color: white;
+}
+
+.navegacion a.activo {
+    background-color: #6B6255;
+    color: white;
+}
+
+.boton-tema {
+    margin-right: auto;
+    padding: 10px 14px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border: none;
+    border-radius: 5px;
+    background-color: #6B6255;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+body.claro .boton-tema {
+    background-color: #A9C5AD;
+    color: #263D30;
+}
+
+h1 {
+    text-align: center;
+    color: #00BFFF;
+}
+
+body.claro h1 {
+    color: #167B9C;
 }
 
 .cuadro {
-    padding: 15px;
+    margin: 30px;
+    padding: 30px;
+}
+
+body.claro .cuadro {
+    background-color: white;
 }
 
 li {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     text-align: justify;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 768px) {
+
+    .cuadro {
+        margin: 20px 10px;
+        padding: 25px;
+    }
 
     .navegacion a {
-        padding: 10px 6px;
-        font-size: 13px;
+        padding: 12px 10px;
+        font-size: 14px;
+    }
+
+}
+
+@media screen and (max-width: 480px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .cuadro {
+        margin: 20px 0;
+        padding: 18px;
+    }
+
+    .navegacion {
+        justify-content: flex-end;
+    }
+
+    .navegacion a {
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    .boton-tema {
+        font-size: 19px;
     }
 
     h1 {
-        font-size: 23px;
+        font-size: 24px;
     }
 
-    body {
-        padding: 8px;
+    p, li {
+        font-size: 14px;
     }
 
 }
@@ -112,7 +166,7 @@ li {
 
 <div class="navegacion">
 
-<button id="cambiar-tema" onclick="cambiarTema()">🌞</button>
+<button class="boton-tema" onclick="cambiarTema()" id="botonTema">🌞</button>
 
 <a href="acciones.html">Participación</a>
 <a href="simulacion.html">Contaminantes</a>
@@ -163,51 +217,32 @@ Entre los municipios por los que pasa o con los que se relaciona su recorrido se
 
 <script>
 
-function aplicarTema(tema) {
-
-    let boton = document.getElementById("cambiar-tema");
-
-    if (tema === "claro") {
-        document.body.classList.add("claro");
-        boton.textContent = "🌙";
-    } else {
-        document.body.classList.remove("claro");
-        boton.textContent = "🌞";
-    }
-
-    try {
-        localStorage.setItem("tema-zahuapan", tema);
-    } catch (error) {
-    }
-
-}
-
 function cambiarTema() {
 
-    if (document.body.classList.contains("claro")) {
-        aplicarTema("oscuro");
-    } else {
-        aplicarTema("claro");
-    }
+    document.body.classList.toggle("claro");
+
+    const temaClaro = document.body.classList.contains("claro");
+
+    localStorage.setItem("tema-zahuapan", temaClaro ? "claro" : "oscuro");
+
+    document.getElementById("botonTema").textContent = temaClaro ? "🌙" : "🌞";
 
 }
 
-let temaGuardado = "oscuro";
+let temaGuardado = localStorage.getItem("tema-zahuapan");
 
-try {
-    temaGuardado = localStorage.getItem("tema-zahuapan") || "oscuro";
-} catch (error) {
+if (temaGuardado === "claro") {
+    document.body.classList.add("claro");
+    document.getElementById("botonTema").textContent = "🌙";
+} else {
+    document.getElementById("botonTema").textContent = "🌞";
 }
 
-aplicarTema(temaGuardado);
+let paginaActual = window.location.pathname.split("/").pop();
 
-let pagina = window.location.pathname.split("/").pop();
+document.querySelectorAll(".navegacion a").forEach(enlace => {
 
-let enlaces = document.querySelectorAll(".navegacion a");
-
-enlaces.forEach(function(enlace) {
-
-    if (enlace.getAttribute("href") === pagina) {
+    if (enlace.getAttribute("href") === paginaActual) {
         enlace.classList.add("activo");
     }
 
@@ -216,5 +251,4 @@ enlaces.forEach(function(enlace) {
 </script>
 
 </body>
-
 </html>
