@@ -1,7 +1,9 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Río Zahuapan</title>
@@ -14,7 +16,7 @@
 
 body {
     margin: 0;
-    min-height: 100vh;
+    padding: 20px;
     font-family: Arial, sans-serif;
     background-color: black;
     color: white;
@@ -31,7 +33,10 @@ p {
 }
 
 .navegacion {
-    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
     background-color: black;
 }
 
@@ -40,11 +45,11 @@ body.claro .navegacion {
 }
 
 .navegacion a {
-    float: right;
-    padding: 14px 16px;
     color: white;
-    text-decoration: none;
     text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
 body.claro .navegacion a {
@@ -58,14 +63,21 @@ body.claro .navegacion a {
 }
 
 .boton-tema {
-    float: left;
-    padding: 10px;
-    margin: 5px;
-    border: 1px solid gray;
-    background: transparent;
-    color: inherit;
+    margin-right: auto;
+    padding: 10px 14px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border: none;
+    border-radius: 5px;
+    background-color: #6B6255;
+    color: white;
     cursor: pointer;
-    font-size: 18px;
+    font-size: 16px;
+}
+
+body.claro .boton-tema {
+    background-color: #A9C5AD;
+    color: #263D30;
 }
 
 h1 {
@@ -176,11 +188,28 @@ body.claro .aviso {
 
 }
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 768px) {
 
     .navegacion a {
-        padding: 10px 6px;
-        font-size: 13px;
+        padding: 12px 10px;
+        font-size: 14px;
+    }
+
+}
+
+@media screen and (max-width: 480px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .navegacion a {
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    .boton-tema {
+        font-size: 19px;
     }
 
     .informacion-contaminacion {
@@ -198,24 +227,31 @@ body.claro .aviso {
         font-size: 23px;
     }
 
+    .informacion-principal h2 {
+        font-size: 23px;
+    }
+
 }
 
 </style>
+
 </head>
 
 <body>
 
 <header>
 
-<button class="boton-tema" onclick="cambiarTema()" id="botonTema" type="button">🌞</button>
-
 <div class="navegacion">
+
+<button class="boton-tema" onclick="cambiarTema()" id="botonTema">🌞</button>
+
 <a href="acciones.html">Participación</a>
 <a href="importancia.html">Importancia</a>
 <a href="actualidad.html">Actualidad</a>
 <a href="ubicacion.html">Ubicación</a>
 <a href="informacion.html">Información</a>
 <a href="index.html">Inicio</a>
+
 </div>
 
 </header>
@@ -447,15 +483,11 @@ function cambiarTema() {
 
     document.body.classList.toggle("claro");
 
-    let boton = document.getElementById("botonTema");
+    const temaClaro = document.body.classList.contains("claro");
 
-    if (document.body.classList.contains("claro")) {
-        boton.textContent = "🌙";
-        localStorage.setItem("tema-zahuapan", "claro");
-    } else {
-        boton.textContent = "🌞";
-        localStorage.setItem("tema-zahuapan", "oscuro");
-    }
+    localStorage.setItem("tema-zahuapan", temaClaro ? "claro" : "oscuro");
+
+    document.getElementById("botonTema").textContent = temaClaro ? "🌙" : "🌞";
 
 }
 
@@ -464,16 +496,18 @@ let temaGuardado = localStorage.getItem("tema-zahuapan");
 if (temaGuardado === "claro") {
     document.body.classList.add("claro");
     document.getElementById("botonTema").textContent = "🌙";
+} else {
+    document.getElementById("botonTema").textContent = "🌞";
 }
 
-let pagina = window.location.pathname.split("/").pop();
+let paginaActual = window.location.pathname.split("/").pop();
 
-let enlaces = document.querySelectorAll(".navegacion a");
+document.querySelectorAll(".navegacion a").forEach(enlace => {
 
-enlaces.forEach(function(enlace) {
-    if (enlace.getAttribute("href") === pagina) {
+    if (enlace.getAttribute("href") === paginaActual) {
         enlace.classList.add("activo");
     }
+
 });
 
 </script>
